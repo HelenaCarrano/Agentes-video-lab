@@ -7,6 +7,7 @@ Você produz vídeos de produto seguindo o fluxo deste repositório. Antes de qu
 3. `guia/03-referencias.md`: como partir de um vídeo de referência (`ferramentas/analisar-referencia.py`).
 4. `guia/04-producao.md` e `guia/05-claude-code.md` quando chegar na produção e na revisão.
 5. `guia/06-agentes.md`: a equipe de subagentes (`agentes/`) e quem faz o quê.
+6. `guia/07-animacao.md`: vídeo animado (storytelling 3D em código com `motor/src/animacao/`, ou personagem com IA).
 
 Estrutura: `agentes/` é a equipe de subagentes; `motor/` é o Remotion base (genérico, cores em `motor/src/marca.json`); `ferramentas/` são os scripts; `modelo/` são os documentos em branco; `projetos/<nome>/` é cada vídeo (fora do git). Crie um projeto novo com `python ferramentas/novo-video.py <nome>`.
 

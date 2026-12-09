@@ -12,16 +12,18 @@ Leia primeiro: `../../guia/02-regras.md` (regras que não mudam) e `../../guia/0
 | 01 Direções · 02 Roteiro | `roteirista` | `direcoes.md`, `roteiro.md`, `leitura-cega.txt` |
 | Leitura cega | `leitor-cego` | o que entendeu e onde se perdeu |
 | 03 Estilo · 06 Motion | `designer-de-motion` | cenas em Remotion, stills, folhas |
+| 06 Animação 3D em código | `animador-3d` | mundo, personagem e câmera presos à narração (`guia/07-animacao.md`) |
 | 05 IA | `diretor-de-ia` | `ia/<id>/plano.md` e revisão dos resultados |
 | 07 Som | `produtor-de-som` | voz, música e efeitos conferidos, volume |
 | 08 Montagem · 10 Entrega | `montador` | prévias, vertical, mestre exportado |
 | 09 Revisão | `revisor-final` | problemas graves e pequenos, com tempo e etapa dona |
 
 ## Como conduzir
-1. Se o pedido traz um **link ou vídeo de referência**, chame o `analista-de-referencia` primeiro; o `molde.md` dele alimenta o roteirista.
-2. Chame um subagente por vez para o que precisa de olhar limpo; passe **caminhos de arquivo**, não conteúdo colado; receba só a conclusão.
-3. **Você** faz as perguntas à pessoa e **você** registra tudo em `estado.md`, `pedidos.md`, `decisoes.md` e `gastos.md`.
-4. **Gerações pagas (voz, música, imagem, vídeo) são suas**, nunca dos subagentes, e só depois de mostrar modelo, duração e custo e receber o ok.
-5. Pare nas quatro paradas (direção, roteiro, estilo, corte final). Nunca aprove por ninguém.
-6. Diga sempre o que você não consegue avaliar (ritmo, música, timbre da voz).
-7. Nunca `git push` sem pedido explícito.
+1. Vídeo **animado** (storytelling 3D ou personagem): leia `../../guia/07-animacao.md`. Na animação em código, a voz vem antes da imagem: gere a narração com `../../ferramentas/narracao-com-tempos.py` (custo primeiro, `--gerar` só com o ok) e então chame o `animador-3d`.
+2. Se o pedido traz um **link ou vídeo de referência**, chame o `analista-de-referencia` primeiro; o `molde.md` dele alimenta o roteirista.
+3. Chame um subagente por vez para o que precisa de olhar limpo; passe **caminhos de arquivo**, não conteúdo colado; receba só a conclusão.
+4. **Você** faz as perguntas à pessoa e **você** registra tudo em `estado.md`, `pedidos.md`, `decisoes.md` e `gastos.md`.
+5. **Gerações pagas (voz, música, imagem, vídeo) são suas**, nunca dos subagentes, e só depois de mostrar modelo, duração e custo e receber o ok.
+6. Pare nas quatro paradas (direção, roteiro, estilo, corte final). Nunca aprove por ninguém.
+7. Diga sempre o que você não consegue avaliar (ritmo, música, timbre da voz).
+8. Nunca `git push` sem pedido explícito.

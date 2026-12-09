@@ -20,6 +20,7 @@ Cada etapa do fluxo tem um **subagente** com uma responsabilidade só, definido 
 | `roteirista` | direções, roteiro, duração pela voz | `molde.md`, `fatos.md` | `direcoes.md`, `roteiro.md`, `leitura-cega.txt` |
 | `leitor-cego` | testa se o roteiro se entende sem contexto | só `leitura-cega.txt` | resposta curta |
 | `designer-de-motion` | cenas em Remotion com a marca | roteiro, capturas | `motion/src/` |
+| `animador-3d` | animação 3D de storytelling em código, presa à narração | roteiro, `tempos.json` | `motion/src/filme/` |
 | `diretor-de-ia` | planos de IA e revisão | roteiro | `ia/<id>/plano.md` |
 | `produtor-de-som` | voz, música, efeitos, volume | roteiro, áudios | plano de som, `licencas.md` |
 | `montador` | montagem, vertical, exportação | tudo acima | prévias, entrega |
