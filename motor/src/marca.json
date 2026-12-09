@@ -18,5 +18,33 @@
     "textoSuave": "#5a5f7a",
     "branco": "#ffffff"
   },
-  "video": { "largura": 1920, "altura": 1080, "fps": 30 }
+  "video": {
+    "largura": 1920,
+    "altura": 1080,
+    "fps": 30
+  },
+  "mundo": {
+    "_ajuda": "Cores do mundo 3D de brinquedo (src/animacao/). Cores chapadas e claras; a marca entra no destaque e nas etiquetas.",
+    "ceu": "#a9d2ff",
+    "nevoa": "#c9e3ff",
+    "chao": "#e6efe8",
+    "rua": "#c3c9d4",
+    "predios": [
+      "#fbf8f1",
+      "#bcd4ff",
+      "#8fb2ee",
+      "#ffe3bd",
+      "#e9effb",
+      "#ffd0c2"
+    ],
+    "janela": "#5b7fc4",
+    "arvore": "#36b39a",
+    "tronco": "#8a6a4f",
+    "pele": "#f0c6a0",
+    "roupa": "#27304a",
+    "calca": "#1b2235",
+    "cabelo": "#4a3426",
+    "olho": "#0a1630",
+    "boca": "#7a3b2e"
+  }
 }

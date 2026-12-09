@@ -35,6 +35,18 @@ ffmpeg -i quadro.png -vf scale=640:-2 celular.png
 # Quadros pretos e trechos parados
 ffmpeg -i video.mp4 -vf "blackdetect=d=0.1:pix_th=0.1,freezedetect=n=-55dB:d=0.6" -an -f null - 2>&1 | grep -E "black_start|freeze_start"
 
+# Acelerar o vídeo inteiro sem mudar o tom da voz (até 1.05 = imperceptível; ver guia/07-animacao.md)
+ffmpeg -i video.mp4 -filter_complex "[0:v]setpts=PTS/1.05,fps=30[v];[0:a]rubberband=tempo=1.05:pitchq=quality:formant=preserved[a]" -map "[v]" -map "[a]" -c:v libx264 -crf 16 -c:a aac -b:a 192k acelerado.mp4
+
+# Marca d'água (PNG transparente) no canto superior direito, 14 px da borda e 44 px do topo
+ffmpeg -i video.mp4 -i marca.png -filter_complex "overlay=W-w-14:44" -c:a copy com-marca.mp4
+
+# Volume −14 LUFS com limitador que NÃO sobe o ganho sozinho (level=false)
+ffmpeg -i video.mp4 -af "loudnorm=I=-14:TP=-1.5,alimiter=limit=0.8:level=false" -c:v copy normalizado.mp4
+
+# Stills de uma animação 3D (three.js) em volta de um marco: sempre --gl=angle
+npx remotion still Filme out/m.png --frame=N --gl=angle --scale=0.33
+
 # Prévia em meia resolução do Remotion
 npx remotion render MinhaComposicao out/previa.mp4 --scale=0.5 --color-space=bt709
 ```

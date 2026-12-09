@@ -22,6 +22,7 @@
 - `telas/telas.md` diz o que cada tela mostra e de onde veio.
 
 ## Motion (Remotion)
+- Vídeo **animado** (storytelling 3D em código ou personagem com IA): siga `guia/07-animacao.md` e as peças de `motor/src/animacao/`.
 - Cada peça é uma composição própria para conferir sozinha (`npx remotion still <Peça> out/x.png --frame=N`); a montagem final junta todas numa só.
 - Cores e fonte vêm só de `motor/src/marca.json`. Nenhum componente usa cor fixa.
 - Peças prontas no motor: `FundoEscuro`/`FundoClaro`, `TextoCinetico`, `Cursor` (com ondas de clique), `Camera`, `Legendas`, `util/homografia` (encaixa uma interface numa tela de celular/notebook filmada).

@@ -2,17 +2,18 @@
 
 # 🎬 Agentes Video Lab
 
-### Um gerador de vídeo para o seu software, feito por uma equipe de agentes.
+### Um gerador de vídeos de produto e de animações explicativas, feito por uma equipe de agentes.
 
-**Cole o link de um vídeo de que você gostou. Os agentes fazem a engenharia reversa dele, leem o seu produto, escrevem o roteiro e montam o seu vídeo no mesmo estilo.**
+**Cole o link de um vídeo de que você gostou. Os agentes fazem a engenharia reversa dele, leem o seu produto, escrevem o roteiro e montam o seu vídeo no mesmo estilo: com as telas do seu software ou como uma animação 3D narrada, sobre qualquer assunto.**
 
-*A video generator for your software, powered by a team of AI agents: reverse-engineer any reference video from a link, generate the script, and produce the final cut.*
+*A video generator for product videos and animated explainers, powered by a team of AI agents: reverse-engineer any reference video from a link, generate the script, and produce the final cut, from screen recordings or as a narrated 3D animation.*
 
 ![Remotion](https://img.shields.io/badge/Remotion-4.0-0b84f3?logo=remotion&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178c6?logo=typescript&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab?logo=python&logoColor=white)
 ![ffmpeg](https://img.shields.io/badge/ffmpeg-full%20build-007808?logo=ffmpeg&logoColor=white)
+![three.js](https://img.shields.io/badge/three.js-3D-000000?logo=threedotjs&logoColor=white)
 ![Claude Code](https://img.shields.io/badge/agents-Claude%20Code-d97757)
 
 <img src="docs/img/banner.png" alt="Composição de exemplo do motor, em horizontal 16:9 e vertical 9:16" width="100%">
@@ -23,13 +24,14 @@
 
 ---
 
-## ✨ Três ideias
+## ✨ Quatro ideias
 
 | | |
 |---|---|
 | 🔎 **Engenharia reversa de referência** | Dê um **link** (YouTube, Vimeo, link direto) ou um arquivo. O kit baixa, mede ritmo, cortes, volume, paleta e fala, e um agente lê os quadros e escreve o **molde**: estrutura, gancho, virada para o produto, passagens, cartela e alvos numéricos. |
 | ✍️ **Geração de roteiro** | O roteirista cruza o **molde** da referência com os **fatos** do seu software (lidos do código, da documentação e do site, cada um com fonte) e escreve três direções e o roteiro por batida, com a duração calculada pela voz. Um leitor cego testa se ele se entende sem contexto. |
-| 🧑‍🤝‍🧑 **Uma equipe, cada um com a sua parte** | Nove agentes especializados, coordenados por um diretor. Cada um tem entrada, saída e regras próprias; só o diretor fala com você e só ele gasta crédito, **com o seu ok**. |
+| 🧸 **Gerador de animação** | Além do vídeo com as telas do produto, a equipe faz **animação 3D de storytelling** em código (mundo de brinquedo, personagem, câmera contínua), presa palavra por palavra a uma narração gerada. Serve para explicar qualquer assunto, e o único crédito gasto é o da voz. Também planeja personagem animado por IA. → [Animação](#-animação-3d-de-storytelling) |
+| 🧑‍🤝‍🧑 **Uma equipe, cada um com a sua parte** | Dez agentes especializados, coordenados por um diretor. Cada um tem entrada, saída e regras próprias; só o diretor fala com você e só ele gasta crédito, **com o seu ok**. |
 
 ## 🧑‍🤝‍🧑 A equipe
 
@@ -41,6 +43,7 @@
 | ✍️ `roteirista` | direções, roteiro e storyboard | `direcoes.md`, `roteiro.md` |
 | 🙈 `leitor-cego` | lê o roteiro sem contexto e diz onde se perdeu | resposta curta |
 | 🎨 `designer-de-motion` | cenas em Remotion com a sua marca | `motion/src/` |
+| 🧸 `animador-3d` | animação 3D de storytelling em código, presa à voz | `motion/src/filme/` |
 | 🤖 `diretor-de-ia` | planeja e revisa cenas geradas por IA | `ia/<id>/plano.md` |
 | 🔊 `produtor-de-som` | voz, música, efeitos, volume (−14 LUFS) | plano de som, `licencas.md` |
 | 🎞️ `montador` | montagem, versão vertical, exportação | prévias e entrega |
@@ -53,17 +56,18 @@ Detalhes e como criar um agente novo: [`guia/06-agentes.md`](guia/06-agentes.md)
 ```mermaid
 flowchart TD
     L["🔗 Link ou arquivo<br/>de referência"] --> A["🔎 analista-de-referencia<br/>engenharia reversa → molde.md"]
-    S["💻 Seu software<br/>código · docs · site"] --> P["📚 pesquisador-de-fatos<br/>→ fatos.md"]
+    S["💻 Seu software ou assunto<br/>código · docs · site · fontes"] --> P["📚 pesquisador-de-fatos<br/>→ fatos.md"]
     A --> R
     P --> R["✍️ roteirista<br/>direções + roteiro"]
     R --> B["🙈 leitor-cego"]
     B --> R
     R --> D1{{"⏸ você decide<br/>direção · roteiro"}}
     D1 --> M["🎨 designer-de-motion"]
+    D1 --> A3["🧸 animador-3d"]
     D1 --> I["🤖 diretor-de-ia"]
     D1 --> O["🔊 produtor-de-som"]
     M --> E{{"⏸ você aprova o estilo"}}
-    M & I & O --> MO["🎞️ montador<br/>16:9 + 9:16"]
+    M & A3 & I & O --> MO["🎞️ montador<br/>16:9 + 9:16"]
     MO --> RV["✅ revisor-final"]
     RV --> C{{"⏸ corte final<br/>aprova · ajusta · rejeita"}}
     C --> X["📦 mestre · leve 720p · vertical · capa · .srt"]
@@ -101,11 +105,14 @@ claude        # dentro de projetos/meu-video
 ```
 > Quero um vídeo de lançamento do meu software, que está em `~/codigo/meu-app` (site: https://meuapp.com), **no estilo deste vídeo: https://www.youtube.com/watch?v=…** . Duração: 45 s. Vai passar no LinkedIn.
 
+Ou, para uma animação:
+> Quero uma animação 3D de 1:30, estilo reel explicativo, ensinando como funciona a assinatura digital, **no estilo deste reel: https://www.instagram.com/reel/…** . Termina com a cartela da minha marca.
+
 O diretor então:
 1. chama o **analista-de-referencia**, que baixa o vídeo e devolve o molde;
 2. chama o **pesquisador-de-fatos**, que lê o seu software e escreve `fatos.md`;
 3. chama o **roteirista**, que propõe três direções e **para para você escolher**;
-4. segue por roteiro, estilo, produção e revisão, parando onde o guia manda.
+4. segue por roteiro, estilo, produção e revisão, parando onde o guia manda. Numa animação, ele gera primeiro a narração com o tempo de cada palavra (mostrando o custo antes) e chama o **animador-3d**.
 
 ### 4. Só a análise de uma referência (sem agentes)
 ```bash
@@ -142,6 +149,40 @@ OK       faststart (começa a tocar antes de baixar tudo)
 Tudo certo.
 ```
 
+## 🧸 Animação 3D de storytelling
+
+<img src="docs/img/animacao.png" alt="Três quadros do exemplo de animação 3D: mundo de brinquedo, personagem, cadeado e etiqueta CRIPTOGRAFIA" width="100%">
+
+<sub>`ExemploAnimacao`, renderizado pelo motor: mundo low-poly, câmera contínua, personagem com poses, etiqueta presa ao objeto e legenda de uma palavra.</sub>
+
+O estilo dos reels 3D explicativos, **feito em código** (Remotion + three.js), sem gerador de vídeo: o único crédito é o da voz. A ideia central: **a voz vem primeiro e manda em tudo**. Cada movimento é preso a uma palavra da narração. Trocou uma frase, a animação se ajusta sozinha.
+
+```bash
+# 1. narração com o tempo de cada palavra (sem --gerar só mostra o custo)
+python ferramentas/narracao-com-tempos.py roteiro-falas.txt --voz "Nome da voz" --saida som/narracao --gerar
+# 2. o animador-3d monta o mundo em motion/src/filme/ com as peças de motor/src/animacao/
+# 3. render (sempre com --gl=angle)
+npx remotion render Filme out/filme.mp4 --gl=angle
+```
+
+```tsx
+const T = criaTempos(TEMPOS);                       // tempos.json da narração
+const M = { cadeado: T.palavra(2, "tranca") };      // marco = uma palavra, nunca um segundo solto
+const camera = criaCamera(T, plano);                // um plano por cena, deslize de 1 s entre elas
+<Boneco pose={linhaPose(s, PASSOS)} respira={Math.sin(s * 3) * 0.012} />
+<Etiqueta texto="CRIPTOGRAFIA" ponto={POS_CADEADO} de={M.cadeado} ate={T.cena(2).fim} camera={camera} fov={56} />
+```
+
+| | |
+|---|---|
+| 🗣️ **Roteiro em laço** | "Mas [problema]… Então você [solução]… **Esse é o [nome]**." Cada termo vira uma etiqueta no objeto |
+| 🎥 **Plano-sequência** | um mundo só; a câmera desliza entre cenas e passa por vários pontos numa grua, sem corte seco |
+| 🧍 **Personagem de brinquedo** | ombros de verdade, mãos que alcançam objetos, poses-chave presas às viradas da história |
+| 🔊 **Som em cada ação** | efeitos presos aos mesmos marcos, trilha baixa, −14 LUFS |
+| ✂️ **Encurtar sem estragar** | corte frases inteiras (a cena fica com duração zero) e acelere no máximo 5% |
+
+Também tem o caminho do **personagem animado por IA** (os 12 princípios da animação aplicados ao prompt). Tudo em [`guia/07-animacao.md`](guia/07-animacao.md) · agente [`agentes/animador-3d.md`](agentes/animador-3d.md).
+
 ## 📱 Versão vertical (9:16) de verdade
 
 ```tsx
@@ -159,9 +200,10 @@ A composição horizontal aprovada **não muda**; uma câmera a filma e vai para
 ```
 .
 ├── agentes/         a equipe: um arquivo por agente (frontmatter do Claude Code)
-├── guia/            fluxo, regras, referências, produção, equipe, prompts, ffmpeg
+├── guia/            fluxo, regras, referências, produção, equipe, animação, ffmpeg
 ├── modelo/          CLAUDE.md do diretor + documentos em branco do projeto
 ├── motor/           Remotion base: marca.json, tema, TextoCinetico, Cursor, Camera, Legendas, Fundos
+│   └── src/animacao/   mundo 3D, boneco, câmera contínua, etiquetas, legenda de uma palavra
 ├── ferramentas/     scripts em Python
 └── projetos/        ← seus vídeos (fora do git)
 ```
@@ -176,6 +218,7 @@ A composição horizontal aprovada **não muda**; uma câmera a filma e vai para
 | `exportar.py <render> <pasta>` | mestre (CRF 17, −14 LUFS, BT.709, faststart), leve 720p, capa e vertical |
 | `verificar-entrega.py <video>` | revisão técnica com OK/ATENÇÃO por item |
 | `srt-para-json.py <srt> <json>` | legendas em quadros para o componente `Legendas` |
+| `narracao-com-tempos.py <roteiro>` | narração ElevenLabs por cena com o tempo de cada palavra (`tempos.json`); mostra o custo antes; `--cortar` remonta sem frases |
 | `envelope-voz.py` | energia da voz por quadro, para uma onda que reage à fala |
 | `musica-compassos.py` | acha compassos "gêmeos" para emendar música sem pulo |
 

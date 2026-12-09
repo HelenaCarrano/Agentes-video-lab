@@ -1,0 +1,181 @@
+[
+ {
+  "cena": 1,
+  "ini": 0.0,
+  "fim": 6.235,
+  "texto": "Se você mandar uma carta assim, aberta, qualquer um no caminho consegue ler.",
+  "palavras": [
+   {
+    "w": "Se",
+    "ini": 0.0,
+    "fim": 0.23
+   },
+   {
+    "w": "você",
+    "ini": 0.29,
+    "fim": 0.63
+   },
+   {
+    "w": "mandar",
+    "ini": 0.69,
+    "fim": 1.14
+   },
+   {
+    "w": "uma",
+    "ini": 1.2,
+    "fim": 1.485
+   },
+   {
+    "w": "carta",
+    "ini": 1.545,
+    "fim": 1.94
+   },
+   {
+    "w": "assim,",
+    "ini": 2.0,
+    "fim": 2.395
+   },
+   {
+    "w": "aberta,",
+    "ini": 2.635,
+    "fim": 3.085
+   },
+   {
+    "w": "qualquer",
+    "ini": 3.325,
+    "fim": 3.885
+   },
+   {
+    "w": "um",
+    "ini": 3.945,
+    "fim": 4.175
+   },
+   {
+    "w": "no",
+    "ini": 4.235,
+    "fim": 4.465
+   },
+   {
+    "w": "caminho",
+    "ini": 4.525,
+    "fim": 5.03
+   },
+   {
+    "w": "consegue",
+    "ini": 5.09,
+    "fim": 5.65
+   },
+   {
+    "w": "ler.",
+    "ini": 5.71,
+    "fim": 5.995
+   }
+  ]
+ },
+ {
+  "cena": 2,
+  "ini": 6.585,
+  "fim": 11.635,
+  "texto": "Então você tranca com um cadeado. Só quem tem a chave abre.",
+  "palavras": [
+   {
+    "w": "Então",
+    "ini": 6.585,
+    "fim": 6.98
+   },
+   {
+    "w": "você",
+    "ini": 7.04,
+    "fim": 7.38
+   },
+   {
+    "w": "tranca",
+    "ini": 7.44,
+    "fim": 7.89
+   },
+   {
+    "w": "com",
+    "ini": 7.95,
+    "fim": 8.235
+   },
+   {
+    "w": "um",
+    "ini": 8.295,
+    "fim": 8.525
+   },
+   {
+    "w": "cadeado.",
+    "ini": 8.585,
+    "fim": 9.09
+   },
+   {
+    "w": "Só",
+    "ini": 9.33,
+    "fim": 9.56
+   },
+   {
+    "w": "quem",
+    "ini": 9.62,
+    "fim": 9.96
+   },
+   {
+    "w": "tem",
+    "ini": 10.02,
+    "fim": 10.305
+   },
+   {
+    "w": "a",
+    "ini": 10.365,
+    "fim": 10.54
+   },
+   {
+    "w": "chave",
+    "ini": 10.6,
+    "fim": 10.995
+   },
+   {
+    "w": "abre.",
+    "ini": 11.055,
+    "fim": 11.395
+   }
+  ]
+ },
+ {
+  "cena": 3,
+  "ini": 11.985,
+  "fim": 14.73,
+  "texto": "Esse é o segredo da criptografia.",
+  "palavras": [
+   {
+    "w": "Esse",
+    "ini": 11.985,
+    "fim": 12.325
+   },
+   {
+    "w": "é",
+    "ini": 12.385,
+    "fim": 12.56
+   },
+   {
+    "w": "o",
+    "ini": 12.62,
+    "fim": 12.795
+   },
+   {
+    "w": "segredo",
+    "ini": 12.855,
+    "fim": 13.36
+   },
+   {
+    "w": "da",
+    "ini": 13.42,
+    "fim": 13.65
+   },
+   {
+    "w": "criptografia.",
+    "ini": 13.71,
+    "fim": 14.49
+   }
+  ]
+ }
+]
