@@ -2,28 +2,27 @@
 """Revisão técnica de um vídeo final (passo 09 do fluxo). Mostra OK / ATENÇÃO por item.
 
 Uso:
-    python ferramentas/verificar-entrega.py video.mp4 [--largura 1920 --altura 1080 --fps 30]
+    python ferramentas/verificar-entrega.py video.mp4 [mais.mp4 ...] [--formato 9:16] [--fps 30]
 
-Confere: tamanho e q/s, H.264 yuv420p com BT.709 marcado, áudio AAC 48 kHz, volume (−14 LUFS ±1) e pico (≤ −1 dBFS),
-quadros pretos e parados, e se tem faststart. Sai com código 1 se algo exigir atenção.
+Confere:
+  - quadro num formato de entrega conhecido (16:9 1920×1080, 9:16 1080×1920, 4:5 1080×1350, 1:1 1080×1080), ou o
+    pedido em --formato / --largura --altura; e q/s;
+  - H.264 em yuv420p com faixa de TV (yuvj420p / faixa "pc" sai lavado ou estourado em alguns apps);
+  - cor BT.709 marcada nas TRÊS etiquetas (matriz, primárias e transferência);
+  - áudio AAC 48 kHz, volume −14 LUFS ±1 e pico ≤ −1 dBFS;
+  - quadros pretos e trechos parados (> 1 s);
+  - faststart (começa a tocar antes de baixar tudo).
+Sai com código 1 se algo exigir atenção. Um aviso só é aceitável se você souber dizer por quê (ex.: corte para
+uma cartela escura). Não se acostume a ignorar avisos.
 """
-import argparse, os, re, shutil, subprocess, sys
+import argparse, re, sys, pathlib
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from _comum import ff_log, loudness, sonda  # noqa: E402
 
-FF = os.environ.get("FFMPEG") or shutil.which("ffmpeg") or sys.exit("ffmpeg não encontrado (defina FFMPEG).")
-
-
-def ff(args):
-    return subprocess.run([FF, "-hide_banner", "-nostdin", *args], capture_output=True, text=True, encoding="utf-8", errors="replace").stderr
+FORMATOS = {"16:9": (1920, 1080), "9:16": (1080, 1920), "4:5": (1080, 1350), "1:1": (1080, 1080)}
 
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("video")
-    ap.add_argument("--largura", type=int, default=1920)
-    ap.add_argument("--altura", type=int, default=1080)
-    ap.add_argument("--fps", type=float, default=30)
-    a = ap.parse_args()
-    t = ff(["-i", a.video])
+def conferir(video, a):
     ruim = 0
 
     def item(ok, texto):
@@ -31,34 +30,62 @@ def main():
         print(("OK       " if ok else "ATENÇÃO  ") + texto)
         ruim += 0 if ok else 1
 
-    v = re.search(r"Video: ([^\n]+)", t)
-    res = re.search(r"(\d{3,5})x(\d{3,5})", v[1]) if v else None
-    fps = re.search(r"([\d.]+) fps", v[1]) if v else None
-    dur = re.search(r"Duration: (\d+):(\d+):([\d.]+)", t)
-    item(bool(dur), f"duração {int(dur[1])*3600+int(dur[2])*60+float(dur[3]):.1f} s" if dur else "sem duração")
-    item(bool(res) and (int(res[1]), int(res[2])) == (a.largura, a.altura), f"quadro {res[1]}x{res[2]}" if res else "sem vídeo")
-    item(bool(fps) and abs(float(fps[1]) - a.fps) < 0.05, f"{fps[1]} q/s" if fps else "q/s desconhecido")
-    item(bool(v) and "h264" in v[1] and "yuv420p" in v[1], "H.264 yuv420p" if v else "—")
-    item(bool(v) and "bt709" in v[1], "cor BT.709 marcada" if v and "bt709" in v[1] else "cor SEM marcação BT.709 (rode o render com --color-space=bt709)")
-    au = re.search(r"Audio: ([^\n]+)", t)
-    item(bool(au) and "aac" in au[1] and "48000" in au[1], f"áudio {au[1][:40]}" if au else "SEM áudio")
+    print(f"── {video}")
+    info = sonda(video)
+    v = next((s for s in info["streams"] if s["codec_type"] == "video"), None)
+    au = next((s for s in info["streams"] if s["codec_type"] == "audio"), None)
+    dur = float(info["format"].get("duration", 0))
+    item(dur > 0, f"duração {dur:.1f} s")
+    if not v:
+        item(False, "sem vídeo")
+        return 1
+    w, h = int(v["width"]), int(v["height"])
+    if a.largura and a.altura:
+        esperado = {f"{a.largura}x{a.altura}": (a.largura, a.altura)}
+    elif a.formato:
+        esperado = {a.formato: FORMATOS[a.formato]}
+    else:
+        esperado = FORMATOS
+    nome = next((k for k, wh in esperado.items() if wh == (w, h)), None)
+    item(nome is not None, f"quadro {w}x{h}" + (f" ({nome})" if nome else f" (esperado: {', '.join(f'{x}x{y}' for x, y in esperado.values())})"))
+    num, den = (v.get("avg_frame_rate") or "0/1").split("/")
+    fps = float(num) / float(den or 1) if float(den or 1) else 0
+    item(abs(fps - a.fps) < 0.05, f"{fps:.2f} q/s")
+    pix, faixa = v.get("pix_fmt", "?"), v.get("color_range", "?")
+    item(v.get("codec_name") == "h264" and pix == "yuv420p" and faixa == "tv",
+         f"H.264 {pix}, faixa {faixa}" + ("" if pix == "yuv420p" and faixa == "tv" else "  → reexporte com ferramentas/exportar.py (faixa de TV)"))
+    cores = (v.get("color_space", "?"), v.get("color_primaries", "?"), v.get("color_transfer", "?"))
+    item(all(c == "bt709" for c in cores), f"cor {'/'.join(cores)}" + ("" if all(c == "bt709" for c in cores) else "  → precisa bt709/bt709/bt709 (render com --color-space=bt709 e exportar.py)"))
     if au:
-        m = ff(["-i", a.video, "-af", "ebur128=peak=true", "-vn", "-f", "null", "-"])
-        i = re.findall(r"I:\s+(-?[\d.]+) LUFS", m)
-        p = re.findall(r"Peak:\s+(-?[\d.]+) dBFS", m)
-        if i:
-            item(abs(float(i[-1]) + 14) <= 1, f"volume {i[-1]} LUFS (alvo −14 ±1)")
-        if p:
-            item(float(p[-1]) <= -1.0, f"pico {p[-1]} dBFS (limite −1)")
-    s = ff(["-i", a.video, "-vf", "blackdetect=d=0.1:pix_th=0.1,freezedetect=n=-55dB:d=1.0", "-an", "-f", "null", "-"])
+        item(au.get("codec_name") == "aac" and au.get("sample_rate") == "48000", f"áudio {au.get('codec_name')} {au.get('sample_rate')} Hz")
+        lufs, pico = loudness(video)
+        if lufs is not None:
+            item(abs(lufs + 14) <= 1, f"volume {lufs:.1f} LUFS (alvo −14 ±1)")
+        if pico is not None:
+            item(pico <= -1.0, f"pico {pico:.1f} dBFS (limite −1)")
+    else:
+        item(False, "SEM áudio")
+    s = ff_log("-i", video, "-vf", "blackdetect=d=0.1:pix_th=0.1,freezedetect=n=-55dB:d=1.0", "-an", "-f", "null", "-")
     pretos = re.findall(r"black_start:([\d.]+)", s)
     parados = re.findall(r"freeze_start: ([\d.]+)", s)
     item(len(pretos) <= 1, f"quadros pretos: {len(pretos)}" + (f" em {', '.join(pretos[:6])} s" if pretos else ""))
     item(len(parados) == 0, f"trechos parados > 1 s: {len(parados)}" + (f" em {', '.join(parados[:6])} s" if parados else ""))
-    with open(a.video, "rb") as f:
+    with open(video, "rb") as f:
         cab = f.read(65536)
     item(cab.find(b"moov") != -1, "faststart (começa a tocar antes de baixar tudo)")
-    print("\nTudo certo." if not ruim else f"\n{ruim} item(ns) pedem atenção.")
+    print("Tudo certo.\n" if not ruim else f"{ruim} item(ns) pedem atenção.\n")
+    return ruim
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("videos", nargs="+")
+    ap.add_argument("--formato", choices=FORMATOS)
+    ap.add_argument("--largura", type=int)
+    ap.add_argument("--altura", type=int)
+    ap.add_argument("--fps", type=float, default=30)
+    a = ap.parse_args()
+    ruim = sum(conferir(v, a) for v in a.videos)
     sys.exit(1 if ruim else 0)
 
 

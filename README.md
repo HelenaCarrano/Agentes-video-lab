@@ -87,6 +87,7 @@ As caixas com ⏸ são **decisões suas**. O agente nunca aprova por você e nen
 | **Claude Code** | os agentes | [claude.com/claude-code](https://claude.com/claude-code) |
 | `yt-dlp` | baixar a referência **por link** | `pip install yt-dlp` |
 | *opcional* `faster-whisper` | transcrever vídeos sem legenda | `pip install faster-whisper` |
+| *opcional* ElevenLabs | voz, efeitos e trilha pelas ferramentas | `pip install elevenlabs python-dotenv numpy` e `ELEVENLABS_API_KEY` num `.env` do projeto (fora do git) |
 | *opcional* gerador de IA | voz, música, imagem e vídeo | sempre com o **ok antes de gastar** |
 
 > O ffmpeg que vem dentro do Remotion é reduzido e não serve. Se o seu não estiver no PATH: `export FFMPEG=/caminho/ffmpeg` (PowerShell: `$env:FFMPEG="C:\...\ffmpeg.exe"`).
@@ -135,19 +136,26 @@ Com link, as **legendas do próprio vídeo** viram a transcrição, sem precisar
 
 ### 5. Exporte e confira
 ```bash
-python ferramentas/exportar.py render-bruto.mp4 projetos/meu-video/entrega \
-       --nome meu-video --vertical render-vertical.mp4
-python ferramentas/verificar-entrega.py projetos/meu-video/entrega/meu-video-mestre.mp4
+python ferramentas/exportar.py out/filme.mp4 projetos/meu-video/entrega --nome meu-video \
+       --sem-legenda out/filme-sem-legenda.mp4 --marca marca.png --acelerar 1.05
 ```
+Sai o mestre, a versão sem legenda, a leve (para o celular) e a capa, todos em faixa de TV com a cor BT.709 marcada, −14 LUFS e a marca d'água; `--acelerar` até 1.05 encurta sem ninguém perceber. No fim ele roda a conferência sozinho:
 ```text
-OK       duração 70.5 s
-OK       quadro 1920x1080
-OK       cor BT.709 marcada
-OK       volume -14.0 LUFS (alvo −14 ±1)
-OK       pico -1.8 dBFS (limite −1)
+── entrega/meu-video-mestre.mp4
+OK       duração 90.4 s
+OK       quadro 1080x1920 (9:16)
+OK       30.00 q/s
+OK       H.264 yuv420p, faixa tv
+OK       cor bt709/bt709/bt709
+OK       áudio aac 48000 Hz
+OK       volume -14.1 LUFS (alvo −14 ±1)
+OK       pico -1.7 dBFS (limite −1)
+OK       quadros pretos: 0
+OK       trechos parados > 1 s: 0
 OK       faststart (começa a tocar antes de baixar tudo)
 Tudo certo.
 ```
+> A conferência reconhece 16:9, 9:16, 4:5 e 1:1 e não dá alarme falso. Por isso **todo ATENÇÃO é para levar a sério**: um aviso ignorado já deixou passar vídeo com a cor errada (faixa cheia, que sai lavada em alguns apps).
 
 ## 🧸 Animação 3D de storytelling
 
@@ -213,12 +221,17 @@ A composição horizontal aprovada **não muda**; uma câmera a filma e vai para
 
 | Script | O que faz |
 |---|---|
+| ⚠️ **as que geram com custo** | amostras, narração e efeitos só mostram o custo; geram com `--gerar` (depois do ok) e registram o gasto em `gastos.md` |
 | `novo-video.py <nome>` | cria `projetos/<nome>/` com modelo, motor, diretor e equipe |
 | `analisar-referencia.py <link\|arquivo>` | baixa (se link), mede e fotografa a referência |
-| `exportar.py <render> <pasta>` | mestre (CRF 17, −14 LUFS, BT.709, faststart), leve 720p, capa e vertical |
-| `verificar-entrega.py <video>` | revisão técnica com OK/ATENÇÃO por item |
+| `exportar.py <render> <pasta>` | mestre, sem legenda, vertical, leve e capa: faixa de TV + BT.709 completo, −14 LUFS, faststart; `--marca`, `--acelerar` |
+| `verificar-entrega.py <video...>` | revisão técnica com OK/ATENÇÃO por item; reconhece o formato e reprova cor ou faixa erradas |
 | `srt-para-json.py <srt> <json>` | legendas em quadros para o componente `Legendas` |
-| `narracao-com-tempos.py <roteiro>` | narração ElevenLabs por cena com o tempo de cada palavra (`tempos.json`); mostra o custo antes; `--cortar` remonta sem frases |
+| `amostras-de-voz.py "<frase>" --vozes …` | a mesma frase em várias vozes + `comparar.mp3`, para escolher de ouvido; `--listar` mostra as vozes da conta |
+| `narracao-com-tempos.py <roteiro>` | narração por cena com o tempo de cada palavra (`tempos.json`); `--cortar` remonta sem frases |
+| `narracao-leitura-unica.py <roteiro>` | narração de uma vez só, cortada por cena no ponto mais silencioso (vídeo curto); `--a-partir N` refaz só o fim |
+| `conferir-voz.py <audio>` | transcreve e compara com o roteiro: palavras faltando e fim cortado |
+| `efeitos-e-trilha.py sons.json` | efeitos sonoros e trilha instrumental a partir de uma lista (`modelo/sons.json`) |
 | `envelope-voz.py` | energia da voz por quadro, para uma onda que reage à fala |
 | `musica-compassos.py` | acha compassos "gêmeos" para emendar música sem pulo |
 

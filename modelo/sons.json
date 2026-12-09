@@ -1,0 +1,14 @@
+{
+  "_ajuda": "Lista de efeitos e trilha para ferramentas/efeitos-e-trilha.py. Prompts em inglês funcionam melhor. Um efeito por ação visível; o instante fica no código, preso a uma palavra.",
+  "estilo": "clean, modern, friendly, not scary",
+  "efeitos": {
+    "pop": { "prompt": "Short clean cartoon pop for a label sticker appearing on screen", "duracao": 0.5 },
+    "whoosh": { "prompt": "Soft airy whoosh of an object flying past the camera", "duracao": 1.0 },
+    "clique": { "prompt": "Crisp soft button tap with a gentle positive chime", "duracao": 0.6 }
+  },
+  "trilha": {
+    "prompt": "Instrumental background score for a [DURAÇÃO]-second explainer video about [ASSUNTO]. 0-10s: curious and light. [trecho por trecho com os segundos do roteiro]. Ends with a clear resolved final chord at [FIM] seconds. Stays under a voice-over: no lead melody competing with speech, mid-low energy. No vocals of any kind.",
+    "duracao": 60,
+    "arquivo": "trilha-v1.mp3"
+  }
+}

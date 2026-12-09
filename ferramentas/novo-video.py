@@ -5,8 +5,8 @@ Uso:
     python ferramentas/novo-video.py nome-do-video
 
 Cria `projetos/<nome>/` (que o .gitignore deixa de fora do repositório) com:
-    CLAUDE.md (o agente principal vira o "diretor"), fatos.md, direcoes.md, roteiro.md, estado.md, pedidos.md,
-    decisoes.md, gastos.md, licencas.md  (do modelo)
+    CLAUDE.md (o agente principal vira o "diretor"), fatos.md, direcoes.md, roteiro.md, roteiro-falas.txt, sons.json,
+    estado.md, pedidos.md, decisoes.md, gastos.md, licencas.md  (do modelo)
     .claude/agents/ ← a equipe: analista-de-referencia, pesquisador-de-fatos, roteirista, leitor-cego,
                        designer-de-motion, animador-3d, diretor-de-ia, produtor-de-som, montador, revisor-final
     referencias/   ← ponha aqui os vídeos de referência e rode analisar-referencia.py
