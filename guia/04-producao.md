@@ -52,16 +52,19 @@ Use IA para o que só a IA faz (pessoas, lugares, metáforas), nunca para interf
 - Pode ser de uma pessoa, da empresa ou sintética (ElevenLabs etc., com ok do gasto).
 - **Gere o áudio primeiro, avalie, só depois ponha no vídeo.** É barato errar no áudio e caro no render.
 - Modelos de voz sintética tendem a ler **palavra isolada** ("E-mail.", "Agenda.") como inglês: gere **frases completas em português**, e escreva termos estrangeiros como se pronunciam ("imêil").
-- Use frase com problema só para refazer a frase, não o texto todo; emende no silêncio e ouça a emenda.
-- Transcreva (`faster-whisper`), compare com o roteiro (≥ 95% das palavras iguais, nenhuma palavra do roteiro faltando, exceto nome próprio) e use o **tempo de cada palavra do whisper**, não o alinhamento do provedor.
+- Escolha a voz de ouvido: `ferramentas/amostras-de-voz.py` gera a mesma frase em 3–4 vozes e um `comparar.mp3`.
+- Gere a narração com o tempo de cada palavra: `ferramentas/narracao-com-tempos.py` (um bloco por cena, com o texto vizinho como contexto) ou `ferramentas/narracao-leitura-unica.py` (tudo de uma vez, para vídeo curto). As duas escrevem o mesmo `tempos.json` e registram o gasto.
+- Use frase com problema só para refazer a frase, não o texto todo (`--a-partir N` na leitura única).
+- Confira antes de pôr no vídeo: `ferramentas/conferir-voz.py` transcreve, compara com o roteiro (≥ 95% das palavras, nenhuma faltando, exceto nome próprio) e acusa **fim cortado** (já aconteceu de a geração engolir a última palavra). O alinhamento do provedor (ElevenLabs) é preciso; use o tempo do whisper só quando o provedor não der tempo por palavra.
 - Meça o ritmo real (palavras/s) e recalcule a duração do roteiro.
 - Clonagem de voz: só da própria pessoa, com autorização (regra 12).
 - **A montagem segue a voz:** cortes e entradas caem nas palavras, não o contrário. `ferramentas/envelope-voz.py` extrai a energia da voz por quadro para animar uma onda que reage de verdade à fala.
 
 **Efeitos**
 - Um clique no clique do cursor, um sopro nas passagens, um "pop" leve nos cartões; ~10 dB abaixo da voz, cada um preso ao quadro do evento. Todos com licença.
+- Gerados: liste em `sons.json` (modelo em `modelo/`) e rode `ferramentas/efeitos-e-trilha.py` (custo antes, `--gerar` depois do ok). A trilha também sai daí, instrumental.
 
-**Final:** −14 LUFS e pico ≤ −1 dBTP. `ferramentas/exportar.py` mede, aplica o ganho exato e um limitador.
+**Final:** −14 LUFS e pico ≤ −1 dBTP. `ferramentas/exportar.py` mede, aplica o ganho exato e um limitador (com `level=disabled`, senão o limitador sobe o ganho sozinho).
 
 **Sem som:** muita gente assiste mudo. O texto na tela conta a história sozinho e a entrega leva `.srt`.
 

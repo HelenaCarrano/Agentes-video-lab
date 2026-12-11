@@ -37,21 +37,26 @@ Um bloco do roteiro corresponde a uma cena e a um trecho de narração. Escreva 
 | # | Passo | Quem faz | Sai |
 |---|---|---|---|
 | 1 | Roteiro aprovado, um bloco por cena | roteirista | `roteiro-falas.txt` |
-| 2 | Amostras: a mesma frase em 3 ou 4 vozes | diretor (custo pequeno, com ok) | quem aprova escolhe |
-| 3 | Narração com o tempo de cada palavra | `narracao-com-tempos.py` (com ok) | `narracao.wav`, `tempos.json` |
+| 2 | Amostras: a mesma frase em 3 ou 4 vozes | `amostras-de-voz.py` (custo pequeno, com ok) | `comparar.mp3`; quem aprova escolhe |
+| 3 | Narração com o tempo de cada palavra | `narracao-com-tempos.py` ou `narracao-leitura-unica.py` (com ok) | `narracao.wav`, `tempos.json` |
+| 3b | Conferir a voz (texto inteiro, fim não cortado) | `conferir-voz.py` | OK ou a lista do que refazer |
 | 4 | Mundo, personagem e objetos | animador-3d | `motion/src/filme/` |
 | 5 | **Marcos**: cada acontecimento ganha nome e é uma palavra | animador-3d | `const M = { ... }` |
 | 6 | Câmera: um plano por cena e grua nas cenas longas | animador-3d | `criaCamera`, `criaGrua` |
 | 7 | Etiquetas, legenda de uma palavra e cartela | animador-3d | `Etiqueta`, `LegendaPalavra`, `Sobe` |
 | 8 | Prévia sem som, revisão de quem aprova (**parada**) | montador | `previa-v1.mp4` |
-| 9 | Efeitos em cada ação e trilha, presos aos marcos | produtor-de-som | `Sons`, `licencas.md` |
-| 10 | Versões com e sem legenda, marca d'água, −14 LUFS | montador | entrega |
+| 9 | Efeitos em cada ação e trilha, presos aos marcos | `efeitos-e-trilha.py` + produtor-de-som | `Sons`, `licencas.md` |
+| 10 | Versões com e sem legenda, marca d'água, −14 LUFS | `exportar.py` (montador) | entrega conferida |
 
 ```bash
+python ferramentas/amostras-de-voz.py "A frase do gancho." --vozes "Voz A" "Voz B" "Voz C"    # custo; depois --gerar
 python ferramentas/narracao-com-tempos.py roteiro-falas.txt --voz "Nome" --saida som/narracao   # só mostra o custo
 python ferramentas/narracao-com-tempos.py roteiro-falas.txt --voz "Nome" --saida som/narracao --gerar   # depois do ok
+python ferramentas/conferir-voz.py som/narracao/narracao.wav --roteiro roteiro-falas.txt
 cp som/narracao/tempos.json motion/src/filme/  &&  cp som/narracao/narracao.wav motion/public/
-npx remotion render Filme out/filme.mp4 --gl=angle
+npx remotion render Filme out/filme.mp4 --gl=angle --color-space=bt709
+npx remotion render FilmeSemLegenda out/filme-sem-legenda.mp4 --gl=angle --color-space=bt709
+python ferramentas/exportar.py out/filme.mp4 entrega --nome meu-video --sem-legenda out/filme-sem-legenda.mp4 --marca marca.png
 ```
 
 ### As peças (`motor/src/animacao/`)
@@ -92,14 +97,15 @@ As cores do mundo ficam em `marca.json` → `mundo`. A marca entra no destaque, 
 - A cartela final é a cena desfocada atrás de um véu na cor da marca, com logo, pergunta, frase curta, botão e itens entrando um após o outro (`Sobe`). Ela dura de 3 a 6 s.
 
 **Render**
-- `--gl=angle` em todo render e still 3D (foi o que funcionou no Windows).
+- `--gl=angle` em todo render e still 3D (foi o que funcionou no Windows) e `--color-space=bt709` no render final.
+- Entregue sempre pelo `exportar.py`: o render do Remotion sai em faixa cheia (`yuvj420p`) e só a exportação deixa a cor certa para as redes.
 - Para conferir, use stills com `--scale=0.33` em volta de cada marco, numa folha só (`guia/comandos-ffmpeg.md`).
 - As composições `Filme` e `FilmeSemLegenda` são a mesma, com a prop `semLegenda`.
 
 ### Voz (o que aprendemos)
 - Uma **voz de catálogo** (ElevenLabs `eleven_v4`) foi melhor do que clonar a voz de um áudio curto, que saiu fina e sem entonação. Voz de pessoa real só com autorização clara.
 - **Um bloco por cena, com o texto vizinho como contexto**, deu uma narração corrida em 1:30. Já frases geradas uma a uma soam como "frases soltas" e o tom muda entre elas.
-- Em vídeo curto (~30 s), faça **uma leitura única** e corte nas palavras, no ponto mais silencioso entre as cenas.
+- Em vídeo curto (~30 s), faça **uma leitura única** e corte nas palavras, no ponto mais silencioso entre as cenas (`narracao-leitura-unica.py`; `--minimo 5=12` dá mais tempo de tela a uma cena, com o silêncio no fim dela).
 - Marcações de emoção do v4 (`[excited]`, `[curious]`, `[dramatic]`) mudam a entonação e não são faladas.
 - O parâmetro `speed` do v4 quase não muda nada. Esticar com rubberband para desacelerar engole palavras curtas: não faça.
 - A ElevenLabs às vezes **corta o fim do áudio**. Confira a última palavra com a transcrição e corte até o fim do arquivo, nunca no fim da última palavra do alinhamento.
@@ -117,7 +123,7 @@ As cores do mundo ficam em `marca.json` → `mundo`. A marca entra no destaque, 
 ### Encurtar sem estragar
 | Quanto | Como |
 |---|---|
-| até ~5% | acelerar o vídeo inteiro, imperceptível: `setpts=PTS/1.05` + `rubberband=tempo=1.05:pitchq=quality:formant=preserved` |
+| até ~5% | acelerar o vídeo inteiro, imperceptível: `exportar.py --acelerar 1.05` (por baixo: `setpts` + `rubberband` com tom e formantes preservados) |
 | 7% | algumas pessoas percebem. 13% todo mundo percebe ("acelerado demais") |
 | mais que isso | cortar frases inteiras (`--cortar 11,13`: a cena fica com duração zero e a animação não quebra) e depois acelerar no máximo 5% |
 

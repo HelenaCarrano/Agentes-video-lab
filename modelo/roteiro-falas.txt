@@ -1,0 +1,10 @@
+# Falas do roteiro, para a voz. Um bloco por cena, separados por UMA LINHA EM BRANCO. Linhas com # são ignoradas.
+# Marcações de emoção do eleven_v4 vão entre colchetes e não são faladas: [excited] [curious] [dramatic pause] [warm]
+# Números por extenso. Palavra que a voz erra: escreva como se pronuncia (e corrija na legenda).
+# Usado por ferramentas/narracao-com-tempos.py (um bloco por chamada) e narracao-leitura-unica.py (tudo de uma vez).
+
+[curious] Primeira cena: o gancho, com o erro ou a pergunta.
+
+Mas [problema]. Então você [solução]. Esse é o [nome].
+
+[warm] Fechamento e chamada.

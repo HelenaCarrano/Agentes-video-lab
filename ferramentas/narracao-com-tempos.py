@@ -16,24 +16,17 @@ Uso:
 Trocou o texto de um bloco? Apague só o bloco-XX.mp3/.json dele e rode com --gerar: só ele é refeito.
 
 Precisa: pip install elevenlabs python-dotenv · ELEVENLABS_API_KEY no ambiente ou num .env · ffmpeg no PATH.
+Depois de gerar, confira: python ferramentas/conferir-voz.py <saida>/narracao.wav --roteiro roteiro-falas.txt
 Marcações de emoção do eleven_v4 ([curious], [excited]...) não são faladas e saem do alinhamento.
 """
-import argparse, base64, json, os, pathlib, re, subprocess, sys
-
-FF = os.environ.get("FFMPEG", "ffmpeg")
-SR = 48000
-MARCA = re.compile(r"\[[^\]]*\]\s*")
+import argparse, base64, json, pathlib, re, subprocess, sys
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from _comum import FF, MARCA, SR, creditos, duracao, eleven, registrar_gasto, vozes  # noqa: E402
 
 
 def blocos_do_roteiro(caminho):
     texto = pathlib.Path(caminho).read_text(encoding="utf-8")
     return [" ".join(b.split()) for b in re.split(r"\n\s*\n", texto) if b.strip() and not b.strip().startswith("#")]
-
-
-def duracao(arq):
-    r = subprocess.run([FF.replace("ffmpeg", "ffprobe"), "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(arq)],
-                       capture_output=True, text=True, check=True)
-    return float(r.stdout)
 
 
 def palavras(al, t0):
@@ -60,22 +53,20 @@ def palavras(al, t0):
 
 
 def gerar(blocos, pasta, voz_nome, modelo, estabilidade):
-    try:
-        from dotenv import load_dotenv
-        load_dotenv()
-    except ImportError:
-        pass
-    from elevenlabs import ElevenLabs, VoiceSettings
-    c = ElevenLabs(timeout=180)  # sem timeout, uma chamada presa trava tudo
-    vozes = {v.name: v.voice_id for v in c.voices.get_all().voices}
-    if voz_nome not in vozes:
-        sys.exit(f"Voz '{voz_nome}' não está na conta. Vozes: {', '.join(sorted(vozes))}")
+    """gera os blocos que faltam; devolve (gasto, caracteres)"""
+    from elevenlabs import VoiceSettings
+    c = eleven()
+    ids = vozes(c)
+    if voz_nome not in ids:
+        sys.exit(f"Voz '{voz_nome}' não está na conta. Vozes: {', '.join(sorted(ids))}")
+    antes, _ = creditos(c)
+    feitos = 0
     for i, txt in enumerate(blocos):
         mp3, js = pasta / f"bloco-{i + 1:02d}.mp3", pasta / f"bloco-{i + 1:02d}.json"
         if mp3.exists():
             continue
         r = c.text_to_speech.convert_with_timestamps(
-            voice_id=vozes[voz_nome], model_id=modelo, text=txt, language_code="pt",
+            voice_id=ids[voz_nome], model_id=modelo, text=txt, language_code="pt",
             previous_text=MARCA.sub("", blocos[i - 1]) if i else None,
             next_text=MARCA.sub("", blocos[i + 1]) if i + 1 < len(blocos) else None,
             voice_settings=VoiceSettings(stability=estabilidade, similarity_boost=0.85))
@@ -84,6 +75,11 @@ def gerar(blocos, pasta, voz_nome, modelo, estabilidade):
         js.write_text(json.dumps({"chars": a.characters, "ini": a.character_start_times_seconds, "fim": a.character_end_times_seconds},
                                  ensure_ascii=False), encoding="utf-8")
         print(f"bloco {i + 1:02d} gerado ({len(txt)} caracteres)", flush=True)
+        feitos += len(MARCA.sub("", txt))
+    depois, limite = creditos(c)
+    gasto = f"{depois - antes} caracteres" if antes is not None and depois is not None and depois > antes else f"~{feitos} caracteres"
+    print(f"gasto: {gasto}" + (f" · conta: {depois} de {limite}" if limite else ""))
+    return gasto, feitos
 
 
 def montar(blocos, pasta, saida, respiro, cortar):
@@ -128,6 +124,7 @@ def main():
     ap.add_argument("--modelo", default="eleven_v4")
     ap.add_argument("--estabilidade", type=float, default=0.45, help="menor = mais expressiva e mais variável")
     ap.add_argument("--respiro", type=float, default=0.35, help="silêncio entre blocos (s)")
+    ap.add_argument("--gastos", default="gastos.md", help="onde registrar o gasto")
     ap.add_argument("--gerar", action="store_true", help="gera o que falta (GASTA créditos)")
     ap.add_argument("--cortar", default="", help="blocos a deixar de fora na montagem, ex.: 11,13")
     a = ap.parse_args()
@@ -143,7 +140,8 @@ def main():
     if faltam and not a.gerar:
         sys.exit("Nada foi gerado. Mostre o custo a quem aprova e rode de novo com --gerar.")
     if faltam:
-        gerar(blocos, pasta, a.voz, a.modelo, a.estabilidade)
+        gasto, n = gerar(blocos, pasta, a.voz, a.modelo, a.estabilidade)
+        registrar_gasto(a.gastos, f"Narração, {len(faltam)} bloco(s) com tempo por palavra", a.modelo, f"~{n // 15} s", gasto, pasta)
     montar(blocos, pasta, saida, a.respiro, cortar)
 
 

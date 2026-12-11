@@ -35,6 +35,9 @@ ffmpeg -i quadro.png -vf scale=640:-2 celular.png
 # Quadros pretos e trechos parados
 ffmpeg -i video.mp4 -vf "blackdetect=d=0.1:pix_th=0.1,freezedetect=n=-55dB:d=0.6" -an -f null - 2>&1 | grep -E "black_start|freeze_start"
 
+# Cor certa para as redes: faixa de TV + BT.709 nas três etiquetas (o exportar.py já faz isso)
+ffmpeg -i render.mp4 -vf "scale=out_range=tv:out_color_matrix=bt709,format=yuv420p,setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709" -c:v libx264 -crf 17 -c:a copy cor-certa.mp4
+
 # Acelerar o vídeo inteiro sem mudar o tom da voz (até 1.05 = imperceptível; ver guia/07-animacao.md)
 ffmpeg -i video.mp4 -filter_complex "[0:v]setpts=PTS/1.05,fps=30[v];[0:a]rubberband=tempo=1.05:pitchq=quality:formant=preserved[a]" -map "[v]" -map "[a]" -c:v libx264 -crf 16 -c:a aac -b:a 192k acelerado.mp4
 

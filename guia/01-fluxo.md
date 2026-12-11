@@ -65,4 +65,4 @@ Uma composição Remotion só junta as cenas. Mude o corte mudando dados (JSON/c
 Quem aprova assiste ao vídeo inteiro: "aprova", "ajusta: …" (aplique e mostre, sem perguntas novas; se pedir geração paga, ok do gasto antes) ou "rejeita" (anote o motivo e pergunte se volta à direção ou ao roteiro).
 
 ## 10 · Entrega e retrospectiva
-`ferramentas/exportar.py` gera mestre, leve, capa e vertical. Acrescente o `.srt` e a `retrospectiva.md` (estilo, prompts que funcionaram e os que não, créditos por plano, o que mudar no próximo).
+`ferramentas/exportar.py` gera mestre, sem legenda, vertical, leve e capa (cor e faixa certas, −14 LUFS, marca d'água com `--marca`) e roda a conferência no fim. Acrescente o `.srt` e a `retrospectiva.md` (estilo, prompts que funcionaram e os que não, créditos por plano, o que mudar no próximo).
