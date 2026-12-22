@@ -1,6 +1,6 @@
 # Animação: storytelling 3D em código (e personagem com IA)
 
-Dois caminhos para um vídeo animado. Escolha na direção (parada 1):
+Dois caminhos principais para um vídeo animado, e um terceiro (seção C) para visual de pintura sem créditos. Escolha na direção (parada 1):
 
 | | **A. 3D em código** (Remotion + three.js) | **B. Personagem com IA** (gerador de vídeo) |
 |---|---|---|
@@ -153,6 +153,22 @@ A IA anima melhor quando o prompt diz **como o corpo se move**, não só o que a
 **Prompt:** pose inicial (vem da imagem) → antecipação → ação principal → continuidade → pose final. Um movimento principal por clipe de 5–6 s e câmera simples (um empurrão *ou* uma panorâmica). Sempre "no text, no letters".
 
 **Montagem:** clipes de 5 s raramente cabem na fala. Acelere o clipe só até caber na cena (`taxa = min(original, duração do clipe / duração da cena)`), nunca mais devagar do que o original. A tela do produto, os títulos e a cartela entram por código, por cima.
+
+---
+
+## C. Ilustração pintada em código (3D + pinceladas + personagem 2D)
+
+Para um visual de pintura ou anime, sem gastar créditos. O caminho A dá cara de brinquedo; este não.
+
+1. **Cenário no Blender por Python** (`pip install bpy`): perspectiva, luz e sombra corretas. Renderize também a profundidade.
+2. **Repinte o render** em pinceladas, da larga à fina, seguindo o contorno. A fina só entra onde falta detalhe.
+3. **Personagem em curvas 2D** (`skia-python`): cor chapada, sombra do lado oposto da luz, fio de luz só na borda iluminada, olhos pequenos. Rosto sem pincelada.
+4. **Sombra projetada pela silhueta 2D**, com a perspectiva da câmera do 3D. Assim ela acompanha o movimento.
+5. **Fundo pronto uma vez por plano** (luz acesa e apagada); por quadro, só personagem, sombra e partículas.
+
+Regras: duas cores por plano, sombra de neve azul, luz com alcance limitado, névoa por distância. Personagem a 12 q/s e câmera a 24 q/s.
+
+Armadilhas: `skia` já devolve a cor sem alfa multiplicado (dividir de novo cria contorno branco); o brilho deve sair da imagem composta, senão vaza cor na sombra.
 
 ---
 
