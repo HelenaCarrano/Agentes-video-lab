@@ -1,0 +1,18 @@
+{
+ "base": {"quadril":{"seiza":104,"pe":430},"tronco":205,"cabeca":1.0,"pescoco":1.0,"largura":1.0,"braco":[104,98],"mao":0.92,"postura":0,
+  "cabelo":"coque","laco":0,"obi":[0.32,0.06],"no_obi":true,"asa":0,"estampa":true,"manga":{"l":1.0,"cai":96},
+  "cores":{"pele":"#f0cfac","pele_s":"#cf9a7c","rubor":"#dd7f62","boca":"#9c4a3c","branco":"#f7eddb","iris":"#4f8a5a","cilio":"#1c2430",
+   "cabelo":"#dcb25f","cabelo_s":"#a57a3c","cabelo_l":"#f2d694","grampo":"#33221a","fita":"#d5432c","fita_s":"#96281f",
+   "roupa":"#24485a","roupa_s":"#152d3b","manga":"#2b5568","forro":"#c4533a","gola":"#f2e8d0","gola2":"#d5432c","estampa":"#e8d3a8",
+   "obi":"#d5432c","obi_s":"#96281f","cordao":"#e2b45e","tabi":"#efe5cf","fundo":"#101e28"}},
+ "menina-coque": {"pescoco":0.9},
+ "mulher-coque": {"tronco":226,"cabeca":0.94,"pescoco":1.2,"braco":[114,108],"manga":{"cai":124}},
+ "samurai": {"cores":{"pele":"#d9a67c","pele_s":"#ad7450","rubor":"#c07050","cabelo":"#2a2630","cabelo_s":"#141218","cabelo_l":"#4a4658","iris":"#4a3524","roupa":"#3d4148","roupa_s":"#22252c","manga":"#4b5059","obi":"#8a6a3c","obi_s":"#5c4424","gola2":"#8a6a3c","forro":"#6d5231"},"tronco":232,"cabeca":0.92,"pescoco":0.95,"pescoco_l":1.25,"largura":1.22,"braco":[122,112],"cabelo":"chonmage","asa":1.12,"no_obi":false,"estampa":false,"manga":{"l":1.2,"cai":70}},
+ "noiva": {"tronco":214,"cabelo":"capuz","manga":{"cai":136},"cores":{"cabelo":"#f1e8d6","cabelo_s":"#c4b69a","cabelo_l":"#ffffff","roupa":"#efe6d3","roupa_s":"#c0b295","manga":"#f5eedf"}},
+ "menina-curto": {"cabelo":"curto","cores":{"cabelo":"#2a2430","cabelo_s":"#15121a","cabelo_l":"#4c4660","iris":"#6a4a2c"}},
+ "viajante": {"tronco":214,"cabeca":0.97,"cabelo":"curto","asa":0,"no_obi":true,"manga":{"cai":84},"cores":{"pele":"#c98f68","pele_s":"#9c6345","rubor":"#c2593f","cabelo":"#5b2a24","cabelo_s":"#36161a","cabelo_l":"#8a463a","iris":"#6a4a2c","roupa":"#a83a2c","roupa_s":"#6f221d","manga":"#b94635","forro":"#e6c27a","gola2":"#24485a","obi":"#24485a","obi_s":"#152d3b","estampa":"#f0d9a8","tabi":"#23303a","cordao":"#e6c27a"}},
+ "gato": {"rabo":150,"rabo_l":19,"orelha":2,"focinho":0,"coleira":true,"manchas":["-90,-40 -60,-110 -20,-120 -18,-70 -50,-40"],
+  "cores":{"pelo":"#efe4ca","pelo_s":"#c0ad8c","claro":"#f8f0dc","claro_s":"#c8b797","mancha":"#c9733c","dentro":"#e0a184","olho":"#1c2430","iris":"#d9a441","nariz":"#b85a48","coleira":"#d5432c","sino":"#e2b45e"}},
+ "raposa": {"rabo":230,"rabo_l":52,"orelha":34,"focinho":26,"coleira":false,"manchas":[],
+  "cores":{"pelo":"#cf6a34","pelo_s":"#94401f","claro":"#f3e4c8","claro_s":"#c4a983","mancha":"#cf6a34","dentro":"#3a2320","olho":"#1c2430","iris":"#e0b04c","nariz":"#2a1c1c","coleira":"#d5432c","sino":"#e2b45e"}}
+}

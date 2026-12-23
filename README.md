@@ -44,6 +44,7 @@
 | 🙈 `leitor-cego` | lê o roteiro sem contexto e diz onde se perdeu | resposta curta |
 | 🎨 `designer-de-motion` | cenas em Remotion com a sua marca | `motion/src/` |
 | 🧸 `animador-3d` | animação 3D de storytelling em código, presa à voz | `motion/src/filme/` |
+| ✒️ `animador-2d` | animação 2D em código, cara de gravura, sem créditos ([guia](guia/08-motor-2d.md)) | `cenas/` |
 | 🤖 `diretor-de-ia` | planeja e revisa cenas geradas por IA | `ia/<id>/plano.md` |
 | 🔊 `produtor-de-som` | voz, música, efeitos, volume (−14 LUFS) | plano de som, `licencas.md` |
 | 🎞️ `montador` | montagem, versão vertical, exportação | prévias e entrega |
