@@ -213,6 +213,7 @@ A composição horizontal aprovada **não muda**; uma câmera a filma e vai para
 ├── modelo/          CLAUDE.md do diretor + documentos em branco do projeto
 ├── motor/           Remotion base: marca.json, tema, TextoCinetico, Cursor, Camera, Legendas, Fundos
 │   └── src/animacao/   mundo 3D, boneco, câmera contínua, etiquetas, legenda de uma palavra
+├── motor2d/         animação 2D em Python, sem créditos: personagem por ficha, cenário, luz, pano ao vento
 ├── ferramentas/     scripts em Python
 └── projetos/        ← seus vídeos (fora do git)
 ```

@@ -11,9 +11,8 @@ def panos():
         _P["cortina"]=Pano(lambda t:((0,0,0),(300,0,0)),lambda t:vento(t)*.42,N,comp=300,larg=330,pregas=.9,peso=4.,abre=0.,cai=True)
     return _P
 def quadro(f):
-    p=panos(); img=np.full((H,W,3),rgbf("#eceae3"),np.float32); img=mistura_chao(img)
+    p=panos(); img=np.full((H,W,3),rgbf("#eceae3"),np.float32)*(1-.10*passo(grade()[0],300,1920))[...,None]
     p["cachecol"].pinta(img,f,lambda q:q*2.2+[800,620],("#470a0b","#b01e19","#f07a60"))
     img[700:1240,858:868]=rgbf("#23292a"); p["bandeira"].pinta(img,f,lambda q:q*1.9+[858,715],("#14282e","#3f6a70","#b9d2cc"))
     img[1290:1300,220:860]=rgbf("#23292a"); p["cortina"].pinta(img,f,lambda q:q*1.75+[270,1298],("#6b4a1c","#cf9a45","#ffe6ae"),alfa=(.95,.86))
     return img
-def mistura_chao(img): y,x=grade(); return img*(1-.10*passo(y,300,1920))[...,None]

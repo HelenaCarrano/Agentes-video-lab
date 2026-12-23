@@ -1,5 +1,5 @@
 """Camera, luz, camadas e saida em video. Uma cena e um modulo com N, quadro(f)->BGR float e, se quiser, CORTES."""
-import sys, os, subprocess, importlib.util, multiprocessing as mp
+import sys, subprocess, importlib.util, multiprocessing as mp
 from .desenho import *
 from .tempo import *
 class Camera:
@@ -9,7 +9,7 @@ class Camera:
         z=s.z**(.55+.45*par); c.translate(W/2,H/2); c.rotate(s.g); c.scale(z,z); c.translate(-(s.ref[0]+(s.x-s.ref[0])*par),-(s.ref[1]+(s.y-s.ref[1])*par))
     def tela(s,p,par=1.): z=s.z**(.55+.45*par); q=gira(V(*p)-V(s.ref[0]+(s.x-s.ref[0])*par,s.ref[1]+(s.y-s.ref[1])*par),s.g); return q*z+V(W/2,H/2)
 def no_mundo(cam,fn,par=1.,desfoque=0.):
-    r=camada(lambda c:(cam.aplica(c,par),fn(c))); 
+    r=camada(lambda c:(cam.aplica(c,par),fn(c)));
     if desfoque>.4: # borra com a cor ja multiplicada pelo alfa; sem isso nasce um halo escuro na borda
         a=r[...,3]; p=cv2.multiply(r,cv2.merge([a,a,a,np.ones_like(a)])); e=max(1,min(4,int(desfoque/1.6)))
         if e>1: p=cv2.resize(cv2.GaussianBlur(cv2.resize(p,(W//e,H//e),interpolation=cv2.INTER_AREA),(0,0),desfoque/e),(W,H),interpolation=cv2.INTER_LINEAR)

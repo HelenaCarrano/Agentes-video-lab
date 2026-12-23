@@ -5,7 +5,7 @@ from .desenho import *
 FICHAS=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"personagens.json"),encoding="utf-8"))
 POSE=dict(base="seiza",tronco=0.,cabeca=0.,abre=1.,olhar=0.,sobr=0.,boca=0.,mao1=(112.,-128.),ang1=20.,gesto1="solta",mao2=(96.,-128.),ang2=20.,gesto2="solta",balanco=0.,fita=0.,resp=0.,passo=0.,obj1=None,obj2=None)
 def ficha(nome,**troca):
-    f=json.loads(json.dumps(FICHAS["base"])); 
+    f=json.loads(json.dumps(FICHAS["base"]));
     for d in(FICHAS.get(nome,{}) if isinstance(nome,str) else nome,troca):
         for k,v in d.items(): f[k]={**f[k],**v} if isinstance(v,dict) and isinstance(f.get(k),dict) else v
     return f
@@ -86,7 +86,7 @@ class Boneco:
         B=-54 if an else -26
         for x,sb,g_ in([pe(p["passo"]+.25),pe(p["passo"]-.25)] if an else [(-16,0,0),(22,0,0)]):
             m=lambda z,x=x,sb=sb,g_=g_:V(x,-sb)+gira(V(*z),g_,V(24,0) if g_>0 else V(-22,0)); f_=curva("-13,-84! 13,-84! 14,-32 40,-15 43,-7! -26,-7! -20,-34",m=m); F(c,f_,k["tabi"]); nanquim(c,f_,.7,3); F(c,curva("-30,-8! 45,-8! 45,0! -30,0!",m=m),k["cordao"])
-        r=abs(a) if an else 0; h=lambda x,y:V(x-l*1.1*(1+y/abs(q[1])) if y<0 else x-l*1.1,y); w=1
+        r=abs(a) if an else 0; h=lambda x,y:V(x-l*1.1*(1+y/abs(q[1])) if y<0 else x-l*1.1,y)
         P=curva([(T(-60*g,.06),False),h(-72*g,q[1]*.72),h(-60-14*r,q[1]*.36),(h(-52-32*r,B-6*r),True),h(-4,B+9),(h(54+34*r,B-10*r),True),h(60+26*r,q[1]*.34),h(60*g+8*r,q[1]*.72),(T(47*g,.06),False)])
         def d(): s.estampa(c,h(24,-110),0,9,52,4); F(c,curva([(h(-100,B-15-6*r),True),h(-4,B-6),(h(100,B-14-10*r),True),(h(100,B+20),True),(h(-100,B+20),True)]),k["forro"]); [risco(c,[T(dx,.0),h(dx*1.1+8*a,q[1]*.5),h(dx*1.3+34*a,B-14)],3.2,k["roupa_s"],.8) for dx in(-26,14)]; risco(c,[T(30,.05),h(40,q[1]*.5),h(34+30*a,B-14)],4,k["gola2"],.9)
         forma(c,P,k["roupa"],k["roupa_s"],14,1,4,d)
@@ -146,7 +146,7 @@ class Boneco:
     def coque_tras(s,c,K,p):
         k=s.k; g=p["fita"]; o=V(-46,-148)
         for i,(a,l,w) in enumerate(((198,98,11),(216,80,10))): # duas pontas de fita: cada segmento atrasa mais que o anterior
-            q=[o]; 
+            q=[o];
             for j in range(5): q.append(q[-1]+gira(V(l/5,0),a-22+18*math.sin(j*1.35+i*2)+g*(.35+.32*j)*(1 if i else 1.15)))
             forma(c,fita([K(z) for z in q],w*s.f["cabeca"],"pano"),k["fita"],k["fita_s"],0,.7,30+i)
         for t in("-34,-62 -46,-46 -44,-30 -52,-18","-26,-58 -32,-44 -28,-32"): risco(c,[K(z+V(-g*.10*max(0,z[1]+62)*.2,0)) for z,_ in pts(t)],4,k["cabelo_s"],1,"ponta")
@@ -165,14 +165,14 @@ class Boneco:
         k=s.k; s.massa(c,K,"24,-162! 0,-166 -36,-154 -58,-122 -54,-86 -38,-62! -20,-62! -16,-76 -20,-98 0,-108! 8,-124 14,-146",[("10,-130 -20,-138 -46,-144",2.6),("-16,-84 -38,-104 -50,-128",2.6)])
         forma(c,fita("-50,-150 -60,-166 -46,-178 -16,-178 16,-170",19*s.f["cabeca"],"rabo",K),k["cabelo"],k["cabelo_s"],4,.8,4); forma(c,fita("-52,-172 -66,-178 -78,-174",15*s.f["cabeca"],"rabo",K),k["cabelo"],k["cabelo_s"],4,.8,5); risco(c,"-44,-186 -46,-168",7,k["fita"],1,"cheio",K)
     def cab_capuz(s,c,K,p):
-        k=s.k; g=p["fita"]*.1; s.massa(c,K,f"58,-122! 66,-150 40,-190 -14,-200 -66,-176 {-88-g:.0f},-120 {-80-g*2:.0f},-60 {-52-g*2:.0f},-22 -10,-14! 0,-50 6,-96 26,-124",[("50,-150 10,-172 -40,-162 -66,-110",3.4),("20,-120 -10,-110 -20,-60",3.)],"34,-182 0,-192 -40,-180 -10,-184")
+        g=p["fita"]*.1; s.massa(c,K,f"58,-122! 66,-150 40,-190 -14,-200 -66,-176 {-88-g:.0f},-120 {-80-g*2:.0f},-60 {-52-g*2:.0f},-22 -10,-14! 0,-50 6,-96 26,-124",[("50,-150 10,-172 -40,-162 -66,-110",3.4),("20,-120 -10,-110 -20,-60",3.)],"34,-182 0,-192 -40,-180 -10,-184")
     def cab_curto(s,c,K,p):
         s.massa(c,K,"56,-120! 52,-150 24,-170 -10,-172 -44,-156 -62,-120 -62,-78 -50,-44 -26,-36! -14,-60 -18,-92 0,-100! 12,-84! 22,-122! 34,-108! 42,-132! 48,-114!",[("20,-164 -20,-150 -46,-110 -48,-60",3.),("10,-160 0,-130 4,-106",2.6)],"20,-162 -8,-164 -30,-152 -4,-156")
 class Bicho:
     """bicho sentado: gato, raposa. Orelha, cabeca e rabo mexem separados"""
     def __init__(s,nome,**troca): s.f={**FICHAS[nome],**troca}
     def desenha(s,c,cabeca=0.,orelha=0.,rabo=0.,abre=1.,olhar=0.,estica=0.,arrepio=0.):
-        f=s.f; k=f["cores"]; e=estica; R=random.Random(3)
+        f=s.f; k=f["cores"]; e=estica
         q=[V(-52,-12)]; tam=f["rabo"]
         for j in range(6): q.append(q[-1]+gira(V(tam*.17,0),186+j*(17+rabo*.45)+rabo*.7))
         forma(c,fita(q,f["rabo_l"]*(1+.9*arrepio),"fumaca" if f["focinho"]>20 else "rabo"),k["pelo"],k["pelo_s"],5,.9,2)
@@ -180,7 +180,7 @@ class Bicho:
         P=curva([V(-62,0),V(-78,-30),V(-70,-72),V(-42,-112-e),V(-8,-134-e*1.4),V(20,-128-e*1.4),V(36,-92-e*.6),(V(40,0),True)])
         def d():
             F(c,curva("6,-140! 44,-130! 48,0! 16,0! 10,-60"),k["claro"]); [F(c,curva(m),k["mancha"]) for m in f["manchas"]]
-        forma(c,P,k["pelo"],k["pelo_s"],9,.9,4,d); forma(c,curva("-66,0! -72,-26 -50,-52 -20,-50 -4,-26 -2,-8 10,-6 12,0!"),k["pelo"],k["pelo_s"],6,.9,6); 
+        forma(c,P,k["pelo"],k["pelo_s"],9,.9,4,d); forma(c,curva("-66,0! -72,-26 -50,-52 -20,-50 -4,-26 -2,-8 10,-6 12,0!"),k["pelo"],k["pelo_s"],6,.9,6);
         for x in(16,34): forma(c,curva([V(x-9,-70),(V(x-9,-8),False),V(x-6,0),V(x+13,0),V(x+14,-8),V(x+7,-14),V(x+8,-70)]),k["claro"],k["claro_s"],4,.8,x)
         F(c,curva("6,-98 24,-104 42,-96! 42,-62! 8,-62!"),k["claro"])
         m=lambda z:gira(z+V(10,-128-e*1.6),cabeca,V(6,-120-e*1.4)); z=f["focinho"]; o=orelha
