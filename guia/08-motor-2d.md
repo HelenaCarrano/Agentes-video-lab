@@ -9,6 +9,7 @@ Instalar: `pip install skia-python opencv-python-headless numpy` (e `apt install
 | personagem novo | uma ficha em `motor2d/personagens.json` | `python -m motor2d.ficha NOME folha.png` |
 | cenário novo | peças de `motor2d/cenario.py` + uma paleta | `python -m motor2d.filme CENA.py folha.png 0 24 48` |
 | cena | um arquivo com `N`, `CORTES` e `quadro(f)` | `python -m motor2d.filme CENA.py saida.mp4` |
+| pano ao vento | `motor2d/pano.py`; exemplo em `motor2d/exemplos/panos.py` | `python -m motor2d.filme motor2d/exemplos/panos.py folha.png 6 42 90` |
 | conferir | `motor2d/conferir.py` | `python -m motor2d.conferir saida.mp4 pasta --cortes 50,100` |
 
 Modelo para copiar: `motor2d/exemplos/travessia.py` (personagem que anda, bicho, neve, luz de lanterna, 5 profundidades). Cenas de um vídeo ficam em `projetos/<nome>/cenas/`.
@@ -35,6 +36,28 @@ Tudo é desenhado olhando para +x, com o chão em y=0. Para virar: `c.scale(-1,1
 3. Uma função por canal (`tronco(f)`, `cabeca(f)`, `mao1(f)`...). Pano, fita e cabelo **derivam** delas com `arrasto`; não ganham chaves próprias.
 4. Olha a folha de 8 quadros, corrige, só então renderiza o filme.
 5. Roda `conferir` e olha a `tira.png` (desenhos seguidos). Teleporte de objeto e braço que vira ao contrário só aparecem ali.
+
+## Receita: pano ao vento (cachecol, capa, bandeira, cortina, vela)
+**Não desenhe o balanço: simule a causa.** Curva desenhada à mão fica borracha; tecido simulado dobra, torce e cai sozinho.
+
+```python
+from motor2d.pano import Pano
+pano = Pano(prende, vento, N, comp=236, larg=136)       # simula uma vez (uns 6 s para 12 s de vídeo) e guarda
+pano.pinta(img, f, lambda q: q*escala+[x, y], (sombra, meio, luz))
+```
+
+1. `prende(t)` devolve as duas pontas da borda presa. Se a figura anda, elas andam junto: o atraso do pano nasce daí.
+2. `vento(t)` é **uma função só para a cena inteira**: pano, cabelo, capim e som. É isso que faz tudo parecer do mesmo mundo.
+3. Três cores: sombra escura, meio e luz clara. A ponta fica mais transparente que o lado preso (`alfa`).
+4. Pinte o pano antes da gola ou da mão que o segura, para esconder a borda presa.
+
+| Pano | `comp`, `larg` | `pregas` | `peso` | outros |
+|---|---|---|---|---|
+| cachecol, capa leve | 236, 136 | .45 | 1 | padrão |
+| bandeira | 300, 165 | 1 | .7 | `abre=.15` |
+| cortina | 300, 330 | .9 | 4 | `abre=0, cai=True`, vento × 0,4 |
+
+**Limites:** o pano não sente o corpo nem ele mesmo, então pode atravessar em movimento brusco. Vento que cai ou volta em menos de 1 segundo embola o pano perto da borda presa: mude em 1,5 s ou mais. Resultado sempre igual para os mesmos números; mude `sem` para outro balanço.
 
 ## Os 12 princípios, em função do motor
 
