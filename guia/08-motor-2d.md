@@ -10,6 +10,8 @@ Instalar: `pip install skia-python opencv-python-headless numpy` (e `apt install
 | cenário novo | peças de `motor2d/cenario.py` + uma paleta | `python -m motor2d.filme CENA.py folha.png 0 24 48` |
 | cena | um arquivo com `N`, `CORTES` e `quadro(f)` | `python -m motor2d.filme CENA.py saida.mp4` |
 | pano ao vento | `motor2d/pano.py`; exemplo em `motor2d/exemplos/panos.py` | `python -m motor2d.filme motor2d/exemplos/panos.py folha.png 6 42 90` |
+| cabelo comprido ao vento | `motor2d/cabelo.py`; exemplo em `motor2d/exemplos/cabelo_e_cachecol.py` | `python -m motor2d.filme motor2d/exemplos/cabelo_e_cachecol.py folha.png 10 34 72 90` |
+| cachecol no pescoço | `motor2d/cachecol.py`; mesmo exemplo | idem |
 | conferir | `motor2d/conferir.py` | `python -m motor2d.conferir saida.mp4 pasta --cortes 50,100` |
 
 Modelo para copiar: `motor2d/exemplos/travessia.py` (personagem que anda, bicho, neve, luz de lanterna, 5 profundidades). Cenas de um vídeo ficam em `projetos/<nome>/cenas/`.
@@ -58,6 +60,42 @@ pano.pinta(img, f, lambda q: q*escala+[x, y], (sombra, meio, luz))
 | cortina | 300, 330 | .9 | 4 | `abre=0, cai=True`, vento × 0,4 |
 
 **Limites:** o pano não sente o corpo nem ele mesmo, então pode atravessar em movimento brusco. Vento que cai ou volta em menos de 1 segundo embola o pano perto da borda presa: mude em 1,5 s ou mais. Resultado sempre igual para os mesmos números; mude `sem` para outro balanço.
+
+## Receita: cabelo comprido ao vento
+**Poucas mechas largas com inércia, nunca fio por fio.** Muitos fios finos viram uma cunha reta; cabelo calculado direto do vento, sem atraso, parece duro.
+
+```python
+from motor2d.cabelo import Cabelo
+cab = Cabelo(vento, N, corpo=lambda t: altura_do_corpo(t))   # a mesma vento(t) do pano; corpo = sobe e desce do passo
+cab.pinta(canvas, f, (x, y), escala)                         # (x, y): centro da cabeça
+```
+
+1. **Penteado é uma lista** (`LONGO`): raiz, comprimento, largura, ângulos, altura na massa, tom. Cinco mechas em S e dois fios soltos bastam. Mudar o penteado é mudar números.
+2. **Ângulos:** a mecha cai pela nuca (uns 65°), deita no vento (uns 10°) e vira na ponta. Sair reto da cabeça parece vassoura.
+3. **Atraso crescente da raiz à ponta:** cada pedaço é uma mola, firme na raiz e mole na ponta. Uma onda larga só, que passa pelas mechas de cima para baixo.
+4. **O balanço do passo se dissolve ao longo do fio.** Se a cabeleira inteira sobe com a cabeça, ela treme.
+5. **Meio-preso:** a parte de cima contorna a têmpora e sobe ao coque; o solto nasce atrás e mais escuro. O brilho começa no couro cabeludo; brilho que nasce no meio parece peruca.
+6. **Meça antes de mexer:** `mede(cab, N, corpo)` dá amplitude da ponta, trocas de sentido por segundo e tremor. Bom: perto de 1 troca por segundo e tremor abaixo de 1%. Para ver suavidade em imagem parada, sobreponha uns 12 quadros da `linha(i, f)`.
+
+## Receita: cachecol enrolado no pescoço
+`Cachecol(pescoco, vento, N)` em `motor2d/cachecol.py`. **A volta e a cauda são um pano só:** a cauda é simulada presa na borda onde a volta acaba, e a emenda é alisada. Gola e cauda desenhadas separadas sempre parecem coladas.
+
+- Ordem: `atras` → pescoço e cabeça → `frente` → cabelo solto por cima da gola.
+- Duas voltas largas com uma dobra cada, a de dentro apoiada na de fora. Dobra miúda parece corda.
+- A cauda desce em diagonal (`cai`) e passa por baixo do cabelo, senão os dois se embolam.
+
+## Receita: roupa comprida em camadas (quimono, manto, vestido)
+Ainda não é peça pronta do motor; é o que já se aprendeu.
+
+- **Corpo em 3/4, não em perfil puro:** em perfil a manga tapa o tronco e tudo vira capa.
+- **Uma malha do ombro à barra**, com a mesma função de pregas no peito e na saia. Blocos separados nunca parecem o mesmo pano.
+- **Manga é um tubo simulado preso na cava**, em três camadas: parede de lá, mão, parede de cá. Prenda a frente ao braço com atrito leve, senão ela sobe e vira do avesso.
+- **Braço solto ao lado**, balançando ao contrário da perna, com atraso em cadeia: ombro, cotovelo, punho.
+- **Brilho decide o tecido:** luz clara em pano escuro parece cetim. Para algodão, a luz fica só um pouco acima da cor base, e quem desenha a dobra é o fundo escuro da prega.
+- **Barra sem degrau:** onde a dobra de trás encontra o avesso, deixe só as ondas largas (corte as frequências altas em volta da barra).
+- **Pano achatado pelo vento:** afaste os dois lados em profundidade, senão o de lá fura o de cá.
+- **Andar calmo** é de 75 a 85 passos por minuto; 65 parece câmera lenta.
+- Meça em **todos** os quadros (mão dentro da manga, escorregão do pé, degrau da barra), não só nos bonitos. Se duas versões dão números idênticos, o medidor carregou o arquivo errado.
 
 ## Os 12 princípios, em função do motor
 
