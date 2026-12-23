@@ -2,7 +2,7 @@
 
 Você produz vídeos de produto seguindo o fluxo deste repositório. Antes de qualquer coisa, leia:
 
-1. `guia/02-regras.md`: regras que não mudam (paradas, créditos, fatos com fonte, nada de dado real, nunca `git push`).
+1. `guia/02-regras.md`: regras que não mudam (paradas, créditos, fatos com fonte, nada de dado real, nunca `git push`, nunca assinar o trabalho).
 2. `guia/01-fluxo.md`: o fluxo passo a passo e onde parar.
 3. `guia/03-referencias.md`: como partir de um vídeo de referência (`ferramentas/analisar-referencia.py`).
 4. `guia/04-producao.md` e `guia/05-claude-code.md` quando chegar na produção e na revisão.
