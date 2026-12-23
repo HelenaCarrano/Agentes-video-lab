@@ -89,6 +89,7 @@ As caixas com ⏸ são **decisões suas**. O agente nunca aprova por você e nen
 | `yt-dlp` | baixar a referência **por link** | `pip install yt-dlp` |
 | *opcional* `faster-whisper` | transcrever vídeos sem legenda | `pip install faster-whisper` |
 | *opcional* ElevenLabs | voz, efeitos e trilha pelas ferramentas | `pip install elevenlabs python-dotenv numpy` e `ELEVENLABS_API_KEY` num `.env` do projeto (fora do git) |
+| *opcional* PyTorch e Transformers | teste cego dos sons (`ouvir-sons.py`), na sua máquina e sem créditos | `pip install numpy torch transformers` (os modelos, uns 1,8 GB, baixam sozinhos na primeira vez) |
 | *opcional* gerador de IA | voz, música, imagem e vídeo | sempre com o **ok antes de gastar** |
 
 > O ffmpeg que vem dentro do Remotion é reduzido e não serve. Se o seu não estiver no PATH: `export FFMPEG=/caminho/ffmpeg` (PowerShell: `$env:FFMPEG="C:\...\ffmpeg.exe"`).
@@ -234,6 +235,7 @@ A composição horizontal aprovada **não muda**; uma câmera a filma e vai para
 | `narracao-leitura-unica.py <roteiro>` | narração de uma vez só, cortada por cena no ponto mais silencioso (vídeo curto); `--a-partir N` refaz só o fim |
 | `conferir-voz.py <audio>` | transcreve e compara com o roteiro: palavras faltando e fim cortado |
 | `efeitos-e-trilha.py sons.json` | efeitos sonoros e trilha instrumental a partir de uma lista (`modelo/sons.json`) |
+| `ouvir-sons.py tudo teste-de-sons.json` | confere cada som: teste cego (CLAP e AST, na sua máquina, sem créditos), volume por plano, som escondido, afinação e sincronismo |
 | `envelope-voz.py` | energia da voz por quadro, para uma onda que reage à fala |
 | `musica-compassos.py` | acha compassos "gêmeos" para emendar música sem pulo |
 

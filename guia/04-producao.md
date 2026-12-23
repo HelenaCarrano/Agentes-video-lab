@@ -64,6 +64,12 @@ Use IA para o que só a IA faz (pessoas, lugares, metáforas), nunca para interf
 - Um clique no clique do cursor, um sopro nas passagens, um "pop" leve nos cartões; ~10 dB abaixo da voz, cada um preso ao quadro do evento. Todos com licença.
 - Gerados: liste em `sons.json` (modelo em `modelo/`) e rode `ferramentas/efeitos-e-trilha.py` (custo antes, `--gerar` depois do ok). A trilha também sai daí, instrumental.
 
+**Conferir os efeitos** (sem créditos, tudo na sua máquina): preencha `teste-de-sons.json` (modelo em `modelo/`) e rode `ferramentas/ouvir-sons.py tudo teste-de-sons.json --saida som/conferencia`.
+- **Teste cego:** cada som, sozinho e sem nome, contra umas 50 descrições, com pegadinhas no meio. O [CLAP](https://huggingface.co/laion/larger_clap_general) diz em que lugar ficou o que o som deveria ser; o [AST](https://huggingface.co/MIT/ast-finetuned-audioset-10-10-0.4593) dá a segunda opinião. 1º lugar: reconheceu. Do 6º em diante: soa como outra coisa, troque.
+- **Contas:** volume por plano, som escondido (contra o resto da mistura, em 24 faixas), afinação e sincronismo, com a folha de quadros em volta de cada batida.
+- **Limites:** som escolhido pela nota do CLAP não pode ser aprovado pela nota do CLAP; use o AST e o ouvido. Com tudo misturado, o modelo erra muito mais. Ele não sabe se ficou bonito, natural ou engraçado: isso é de quem aprova.
+- Antes de confiar num tipo de som novo, `ouvir-sons.py calibrar` mostra em quais tipos de gravação real o modelo se engana.
+
 **Final:** −14 LUFS e pico ≤ −1 dBTP. `ferramentas/exportar.py` mede, aplica o ganho exato e um limitador (com `level=disabled`, senão o limitador sobe o ganho sozinho).
 
 **Sem som:** muita gente assiste mudo. O texto na tela conta a história sozinho e a entrega leva `.srt`.
