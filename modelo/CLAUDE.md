@@ -13,6 +13,7 @@ Leia primeiro: `../../guia/02-regras.md` (regras que não mudam) e `../../guia/0
 | Leitura cega | `leitor-cego` | o que entendeu e onde se perdeu |
 | 03 Estilo · 06 Motion | `designer-de-motion` | cenas em Remotion, stills, folhas |
 | 06 Animação 3D em código | `animador-3d` | mundo, personagem e câmera presos à narração (`guia/07-animacao.md`) |
+| 06 Animação 2D em código | `animador-2d` | personagem, cenário e cena em `cenas/` (`guia/08-motor-2d.md`) |
 | 05 IA | `diretor-de-ia` | `ia/<id>/plano.md` e revisão dos resultados |
 | 07 Som | `produtor-de-som` | voz, música e efeitos conferidos, volume |
 | 08 Montagem · 10 Entrega | `montador` | prévias, vertical, mestre exportado |
