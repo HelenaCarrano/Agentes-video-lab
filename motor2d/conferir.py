@@ -25,7 +25,7 @@ def confere(v,pasta,cortes=()):
         if any(abs(i+1-c)<4 for c in cortes): continue
         viz=np.max([bl[j] for j in(i-3,i-2,i+2,i+3) if 0<=j<len(bl)],axis=0); s=(bl[i]>.30)&(viz<.05)
         if s.any(): y,x=np.argwhere(s)[0]; av.append(f"SALTO em {(i+1)/fps:.2f}s (quadro {i+1}), perto de x={int((x+.5)/6*w*4)} y={int((y+.5)/10*h*4)}")
-    dd=d.copy(); 
+    dd=d.copy();
     for c in cortes: dd[max(0,c-1):c+2]=0
     L=[]; m=dd.copy()
     for _ in range(3):

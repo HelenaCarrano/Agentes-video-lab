@@ -52,7 +52,7 @@ def grad(c,p,k0,k1,y0,y1,a0=1.,a1=1.): c.drawPath(p,skia.Paint(AntiAlias=True,Sh
 def nanquim(c,p,w=1.,sem=0,k=None,a=.85):
     """contorno a tinta: engrossa, afina e as vezes levanta do papel"""
     if EST["sil"]: return
-    e=EST["linha"]*w; m=skia.PathMeasure(p,False); pt=tinta(k or EST["tinta"],a)
+    e=EST["linha"]*w; m=skia.PathMeasure(p,False)
     while True:
         L=m.getLength(); n=max(2,int(L/5)); f=sem*1.7+L*.013; ant=None
         for i in range(n+1):
